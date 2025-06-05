@@ -8,12 +8,12 @@
   </p>
   <p>
     Cette page vous guidera à travers :
-</p>
-    <ul>
-      <li>Les types de tests (unitaires, intégration, end-to-end)</li>
-      <li>La configuration de l'environnement de test (Karma, Jasmine)</li>
-      <li>Les bonnes pratiques pour écrire des tests lisibles et fiables</li>
-    </ul>
+  </p>
+  <ul>
+    <li>Les types de tests (unitaires, intégration, end-to-end)</li>
+    <li>La configuration de l'environnement de test (Karma, Jasmine)</li>
+    <li>Les bonnes pratiques pour écrire des tests lisibles et fiables</li>
+  </ul>
 
   <p>
     Pour aller plus loin, n’hésitez pas à consulter les ressources officielles ci-dessous.
@@ -23,9 +23,11 @@
 <div class="card p-4 m-5 shadow-sm bg-light">
   <h2 class="mb-3"> Ressources utiles</h2>
   <ul class="list-group list-group-flush">
-    <li class="list-group-item"><a href="https://angular.io/guide/testing" target="_blank">Guide officiel des tests Angular</a></li>
+    <li class="list-group-item"><a href="https://angular.io/guide/testing" target="_blank">Guide officiel des tests
+        Angular</a></li>
     <li class="list-group-item"><a href="https://jasmine.github.io/" target="_blank">Documentation Jasmine</a></li>
-    <li class="list-group-item"><a href="https://karma-runner.github.io/latest/index.html" target="_blank">Documentation Karma</a></li>
+    <li class="list-group-item"><a href="https://karma-runner.github.io/latest/index.html" target="_blank">Documentation
+        Karma</a></li>
   </ul>
 </div>
 
@@ -34,7 +36,8 @@
   <p>
     Vous trouverez des exemples pratiques de tests dans le répertoire :
     <code>src/app/test-base/tests</code>.
-    Ces fichiers illustrent comment tester des <strong>composants</strong>, <strong>services</strong>, et d'autres éléments clés d'une application Angular.
+    Ces fichiers illustrent comment tester des <strong>composants</strong>, <strong>services</strong>, et d'autres
+    éléments clés d'une application Angular.
   </p>
   <p>
     Pour exécuter les tests avec Angular CLI, utilisez la commande suivante dans votre terminal :
@@ -63,16 +66,27 @@
       Le second est une fonction contenant le code des tests à exécuter.
     </p>
     <p>
-      À l’intérieur du bloc <code>describe</code>, on instancie le composant et son environnement de test avec <code>TestBed</code>,
+      À l’intérieur du bloc <code>describe</code>, on instancie le composant et son environnement de test avec
+      <code>TestBed</code>,
       et on utilise <code>it()</code> pour définir des cas de test concrets.
     </p>
   </div>
 </div>
 
 
-<div class="card p-4 m-4 shadow-sm bg-light">
+<div class="card p-4 m-4 shadow-sm bg-light text-center">
   <h3 class="mb-3">Initialisation des tests avec <code>beforeEach</code></h3>
-  <pre class="bg-white p-3 rounded"><code>
+  <p>
+    <strong>Avant de commencer à écrire des tests, il est essentiel de comprendre comment Angular gère les composants et
+      les templates.</strong>
+  </p>
+
+  <p>
+    Les tests unitaires se concentrent sur la logique métier, tandis que les tests d'intégration vérifient l'interaction
+    entre plusieurs composants.
+  </p>
+
+  <pre class="bg-white p-3 rounded text-start"><code>
 beforeEach(async () =&gt; &#x7B;
   await TestBed.configureTestingModule(&#x7B;
     imports: [TestBaseComponent],  <span class="text-muted">// Import du composant à tester</span>
@@ -84,20 +98,28 @@ beforeEach(async () =&gt; &#x7B;
   fixture.detectChanges();  <span class="text-muted">// Déclenche la détection des changements Angular</span>
 &#x7D;);
   </code></pre>
-  <p>
-    Ce bloc <code>beforeEach</code> est exécuté <strong>avant chaque test</strong> pour préparer un environnement propre et isolé.
-  </p>
-  <p>
-    <strong>TestBed</strong> est un utilitaire d’Angular qui permet de configurer un module de test similaire à un module Angular classique.
-  </p>
-  
+  <div class="">
+    <p>
+      Ce bloc <code>beforeEach</code> est exécuté <strong>avant chaque test</strong> pour préparer un environnement
+      propre et isolé.
+    </p>
+    <p>
+      <strong>TestBed</strong> est un utilitaire d’Angular qui permet de configurer un module de test similaire à un
+      module Angular classique.
+    </p>
+  </div>
+
+  <div class="text-start">
+
     <em>Voici ce qui se passe :</em>
     <ul>
-      <li><code>configureTestingModule</code> prépare le module de test avec les imports, déclarations et providers nécessaires.</li>
+      <li><code>configureTestingModule</code> prépare le module de test avec les imports, déclarations et providers
+        nécessaires.</li>
       <li><code>compileComponents</code> compile les composants Angular (templates, styles).</li>
       <li><code>createComponent</code> crée une instance physique du composant dans un fixture de test.</li>
       <li><code>componentInstance</code> permet d’accéder à la classe TypeScript du composant.</li>
       <li><code>detectChanges</code> lance la détection Angular pour initialiser le composant et son template.</li>
     </ul>
-  
+
+  </div>
 </div>

@@ -18,6 +18,20 @@
         </div>
       </div>
     </li>
+
+    <li>
+      <div class="col">
+        <div ngbDropdown class="d-inline-block me-5 mt-3">
+          <button type="button" class="btn btn-dark" id="dropdownBasic1" ngbDropdownToggle>
+            Menu Products
+          </button>
+          <div class="me-3 " ngbDropdownMenu aria-labelledby="dropdownBasic1">
+            <button ngbDropdownItem><a class="btn btn-outline-dark" routerLink="products">List</a></button>
+            <button ngbDropdownItem><a class="btn btn-outline-dark" routerLink="product-add">Add</a></button>
+          </div>
+        </div>
+      </div>
+    </li>
   </ul>
 </nav>
 <router-outlet></router-outlet>

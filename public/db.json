@@ -1,0 +1,20 @@
+{
+  "products": [
+    {
+      "id": "1d875138-9757-42ef-8955-3e341bb20787",
+      "name": "qfdqsdfqsdf",
+      "price": 3,
+      "stock": 3,
+      "description": "qsdfqsdfqsdf",
+      "imageUrl": "https://cdn.pixabay.com/photo/2025/05/22/15/49/wood-9616079_1280.jpg"
+    },
+    {
+      "id": "04d729c3-3876-41f0-965e-d0f26c6fe32e",
+      "name": "qsdfqsdfqsdf",
+      "price": 4,
+      "stock": 4,
+      "description": "qsdfqsdfqsdfqsdfqsdf",
+      "imageUrl": "https://cdn.pixabay.com/photo/2025/05/22/15/49/wood-9616079_1280.jpg"
+    }
+  ]
+}

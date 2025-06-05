@@ -1,0 +1,22 @@
+<h1>
+    Details du produit
+</h1>
+
+<div class="card w-50 m-auto" *ngIf="product">
+    <div class="card-body m-auto">
+        <img [src]="product.imageUrl" alt="Image du produit" width="300" class="rounded">
+    </div>
+    <div>
+        <div class="d-flex justify-content-between mt-5 mb-5">
+            <h2 class="ms-5 p-3">{{ product.name }}</h2>
+            <h2 class="me-5 p-3"> {{ product.price}}€</h2>
+        </div>
+        <p class="card w-75 m-auto p-3 text-center">{{ product.description }}</p>
+    </div>
+    <button class="btn btn-outline-info w-25 m-auto mb-3 mt-5" (click)="update()">Modifier</button>
+    <div class="d-flex justify-content-between mt-5 mb-1">
+        <p class="p-2">Stock disponible: {{ product.stock }}</p>
+        <p class="p-2">ID : {{product.id}}</p>
+    </div>
+
+</div>

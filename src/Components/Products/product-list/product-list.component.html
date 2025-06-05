@@ -1,0 +1,32 @@
+<h1>
+    Liste des produits
+</h1>
+
+<div class="w-25 m-auto d-flex justify-content-center mb-3">
+  <button class="btn btn-outline-primary" (click)="addProduct()">Ajouter un produit</button>
+</div>
+
+<div *ngIf="products.length > 0; else noProducts" class="card w-75 m-auto border border-primary bg-black p-3 rounded">
+  <table class="bg-black text-white">
+    <thead>
+      <tr>
+        <th>Nom du produit</th>
+        <th>Prix (€)</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody class="bg-white text-black">
+      <tr class="border border-1 border-black" *ngFor="let product of products">
+        <td class="p-3">{{ product.name }}</td>
+        <td class="p-3">{{ product.price }}€</td>
+        <td class="p-3">
+          <button class="btn btn-outline-primary" (click)="details(product.id)">Détails</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #noProducts>
+    <p>Chargements ... </p>
+</ng-template>

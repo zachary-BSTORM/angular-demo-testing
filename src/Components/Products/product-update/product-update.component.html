@@ -1,0 +1,70 @@
+<h1>
+    Modifier un produit
+</h1>
+
+<div class="card w-50 m-auto p-3">
+    <form [formGroup]="monForm" (ngSubmit)="update()">
+
+        <div class="form-group w-50 m-auto text-center">
+            <label class="m-2" for="name">Nom du produit</label>
+            <br>
+            <input type="text" id="name" name="name" formControlName="name" class="form-control text-center" required>
+            <p *ngIf="monForm.get('name')?.dirty && monForm.get('name')?.invalid">
+                <span *ngIf="monForm.get('name')?.errors?.['required']">Le nom est requis.</span>
+                <span *ngIf="monForm.get('name')?.errors?.['minlength']">Le nom doit contenir au moins 3
+                    caractères.</span>
+            </p>
+        </div>
+
+        <div class="form-group w-50 m-auto text-center">
+            <label class="m-2" for="price">Prix</label>
+            <br>
+            <input type="number" id="price" name="price" formControlName="price" class="form-control text-center"
+                required>
+            <p *ngIf="monForm.get('price')?.dirty && monForm.get('price')?.invalid">
+                <span *ngIf="monForm.get('price')?.errors?.['required']">Le price est requis.</span>
+                <span *ngIf="monForm.get('price')?.errors?.['min']">Le prix doit etre supérieur a 0.</span>
+            </p>
+        </div>
+
+        <div class="form-group w-50 m-auto text-center">
+            <label class="m-2" for="stock">Stock disponible</label>
+            <br>
+            <input type="number" id="stock" name="stock" formControlName="stock" class="form-control text-center"
+                required>
+            <p *ngIf="monForm.get('stock')?.dirty && monForm.get('stock')?.invalid">
+                <span *ngIf="monForm.get('stock')?.errors?.['required']">La quantité est requise.</span>
+                <span *ngIf="monForm.get('stock')?.errors?.['min']">La quantité doit etre supérieur a 0.</span>
+            </p>
+        </div>
+
+        <div class="form-group w-50 m-auto text-center">
+            <label class="m-2" for="description">Description</label>
+            <br>
+            <input type="text" id="description" name="description" formControlName="description"
+                class="form-control text-center" required>
+            <p *ngIf="monForm.get('description')?.dirty && monForm.get('description')?.invalid">
+                <span *ngIf="monForm.get('description')?.errors?.['required']">La description est requise.</span>
+                <span *ngIf="monForm.get('description')?.errors?.['minlength']">La description doit faire au moins 10
+                    caractères</span>
+            </p>
+        </div>
+
+        <div class="form-group w-50 m-auto text-center">
+            <label class="m-2" for="imageUrl">Image</label>
+            <br>
+            <input type="text" id="imageUrl" name="imageUrl" formControlName="imageUrl" class="form-control text-center"
+                required>
+            <div *ngIf="monForm.get('imageUrl')?.dirty">
+                <img [src]="monForm.get('imageUrl')?.value" alt="aperçu de l'image" width="300">
+            </div>
+        </div>
+        <div class="d-flex justify-content-center mt-5 mb-3">
+            <button class="btn btn-outline-primary w-25 m-auto" type="submit">Modifier</button>
+        </div>
+
+    </form>
+    <div class="d-flex justify-content-center mt-3 mb-3">
+        <button class="btn btn-outline-danger w-25" (click)="delete()">Supprimer</button>
+    </div>
+</div>

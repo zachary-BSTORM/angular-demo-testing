@@ -1,59 +1,112 @@
-# TestAngular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.7.
+## Testing Recap 
+## --------------------------------------------------------------------------------------------------------------------------
+ les tests sont dans le composant dans un fichier spec.ts
 
-## Development server
+ pour lancer les tests nous utilisons la commande :
+    
+    ng test
 
-To start a local development server, run:
+cette commande peut prendre plusieurs paramètres : 
 
-```bash
-ng serve
-```
+    --watch ou -w	Active/désactive le mode watch (tests relancés à chaque modification).
+    Ex : --watch=false pour exécuter les tests une seule fois.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+    --browsers	Spécifie les navigateurs à utiliser pour les tests
+    Ex : --browsers=ChromeHeadless
 
-## Code scaffolding
+    --code-coverage ou --coverage	Génère un rapport de couverture de code
+    Ex : --code-coverage=true
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+    --source-map	Génère les sourcemaps pour un meilleur débogage
 
-```bash
-ng generate component component-name
-```
+    --reporters	Choisit les reporters Karma (sortie dans la console ou dans des fichiers)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+    --main	Fichier principal du test (par défaut src/test.ts)
 
-```bash
-ng generate --help
-```
+    --karma-config	Spécifie un autre fichier de configuration Karma
+    Ex : --karma-config=./karma.custom.conf.js
 
-## Building
+    --poll	Définit l'intervalle de polling (en ms) quand le mode watch est actif (utile pour certains systèmes de fichiers)
 
-To build the project run:
+    --progress	Active/désactive l'affichage de la progression.
 
-```bash
-ng build
-```
+## --------------------------------------------------------------------------------------------------------------------------
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+##  les fonctions de test
 
-## Running unit tests
+#   describe :
+    C’est une suite de tests : un bloc logique regroupant des tests liés
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+    Sert à organiser les tests par fonctionnalité, composant ou classe
 
-```bash
-ng test
-```
+    Peut être imbriqué dans un autre describe
 
-## Running end-to-end tests
+#   beforeEach(callback : () => void )
 
-For end-to-end (e2e) testing, run:
+    Cette fonction est exécutée avant chaque test (it) de la suite
 
-```bash
-ng e2e
-```
+    Elle permet de réinitialiser l'environnement, créer des objets, initialiser Angular TestBed, etc
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+#   afterEach(callback: () => void)
 
-## Additional Resources
+    Exécutée après chaque test, utile pour faire du nettoyage (données temporaires, désabonnements, etc.).
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+    Moins utilisée que beforeEach mais importante dans certains cas.
+
+#   it(expectation: string, callback: () => void)
+
+    C’est un test individuel (une spécification)
+
+    Le premier argument est une description claire du comportement attendu
+
+    Le second est une fonction qui contient le test lui-même
+
+#   expect<T>(valeur: T)
+
+    Sert à formuler des assertions : vérifier qu’une valeur correspond à ce qui est attendu.
+
+    On l'associe à un "matcher" (toBe(), toEqual(), toBeTruthy(), etc.)
+
+    toBe(expected: any)
+    toEqual(expected: any)
+    toBeGreaterThan[OrEqual](expected: any)
+    toBeLessThan[OrEqual](expected: any)
+    toContain(expected: any)
+    toBeNull()
+    toBeTrue()
+    toBeFalse()
+    toBeTruthy()
+    toBeFalsy()
+    toHaveBeenCalled[With]([expected]: any)
+
+## --------------------------------------------------------------------------------------------------------------------------
+
+#   TestBed : permet de simuler un environnement pour les tests
+
+    il sert a configurer , compiler et manipuler le composant ou service 
+
+#  TestBed.compileComponents(): Promise<void>
+
+    Compile les composants (template HTML + logique TypeScript) asynchrones
+    Nécessaire pour les tests de composants avec des templates.
+
+    Toujours pour les tests de composants
+
+    Pas nécessaire pour les services ou les pipes
+
+#  TestBed.createComponent<T>(component: Type<T>) : ComponentFixture<T>
+
+    Crée une fixture ,  un objet qui contient tout ce dont on a besoin pour tester un composant :
+
+    componentInstance : l'instance de la classe du composant
+
+    nativeElement : l'élément DOM réel généré
+
+    detectChanges() : déclenche la détection des changements (comme Angular le ferait automatiquement)
+
+
+#  TestBed.inject<T>(token: Type<T>): T  ( ancienne méthode TestBed.get() )
+
+    Récupère une instance d’un service ou d’un token injecté.
+
